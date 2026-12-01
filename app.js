@@ -139,7 +139,7 @@ rollForm.addEventListener("submit", async (event) => {
     }
 
     rollButton.disabled = true;
-    statusMessage.textContent = "Generating coins...";
+    statusMessage.textContent = "Fetching crabs...";
 
     resultPanel.classList.remove("hidden");
     scorePanel.classList.add("hidden");
@@ -183,7 +183,7 @@ rollForm.addEventListener("submit", async (event) => {
 
                 if (result.scored > 0) {
                     roundMessage.textContent =
-                        `You scored ${result.scored} coins!`;
+                        `You scored ${result.scored} crabs!`;
                 } else {
                     roundMessage.textContent =
                         "Better luck next time!";
