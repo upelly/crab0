@@ -231,7 +231,7 @@ async function displayCoins(result) {
         const coin = document.createElement("span");
 
         coin.className = "coin";
-        coin.textContent = "🪙";
+        coin.textContent = "🦀";
 
         coinContainer.appendChild(coin);
 
@@ -243,7 +243,7 @@ async function displayCoins(result) {
         const coin = document.createElement("span");
 
         coin.className = "coin extra";
-        coin.textContent = "🪙";
+        coin.textContent = "🦀";
 
         coinContainer.appendChild(coin);
 
