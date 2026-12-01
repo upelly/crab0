@@ -169,7 +169,7 @@ rollForm.addEventListener("submit", async (event) => {
 
         const result = data.result;
 
-        displayCoins(result);
+        await displayCoins(result);
 
         statusMessage.textContent = "Coins generated!";
 
@@ -218,27 +218,45 @@ rollForm.addEventListener("submit", async (event) => {
 // DISPLAY GENERATED COINS
 // =====================================
 
-function displayCoins(result) {
+
+function delay(ms) {
+    return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+async function displayCoins(result) {
     rolledCount.textContent = result.rolled;
 
-    const fragment = document.createDocumentFragment();
-
+    // Display the actual rolled coins one by one
     for (let i = 0; i < result.rolled; i++) {
         const coin = document.createElement("span");
 
         coin.className = "coin";
         coin.textContent = "🪙";
 
-        fragment.appendChild(coin);
+        coinContainer.appendChild(coin);
+
+        await delay(50);
     }
 
-    coinContainer.appendChild(fragment);
+    // Exact match: add bonus coins as additional transparent coins
+    for (let i = 0; i < result.bonus; i++) {
+        const coin = document.createElement("span");
+
+        coin.className = "coin extra";
+        coin.textContent = "🪙";
+
+        coinContainer.appendChild(coin);
+
+        await delay(50);
+    }
 }
+
 
 
 // =====================================
 // FADE OUT DISCARDED COINS
 // =====================================
+
 
 function fadeCoins(result) {
     const coins = coinContainer.children;
@@ -247,34 +265,36 @@ function fadeCoins(result) {
     let extraCoins;
 
     if (result.rolled < result.call) {
-        // All coins are discarded
+        // All rolled coins are discarded
         fullCoins = 0;
         extraCoins = 0;
 
-    } else {
-        // The called coins remain fully visible
-        fullCoins = result.call;
+    } else if (result.rolled === result.call) {
+        // Exact match: all rolled coins remain fully visible
+        // Bonus coins are partially transparent
+        fullCoins = result.rolled;
+        extraCoins = result.bonus;
 
-        // Extra scored coins become partially transparent
+    } else {
+        // Call remains fully visible
+        // Extra scored coins are partially transparent
+        fullCoins = result.call;
         extraCoins = result.scored - result.call;
     }
 
     Array.from(coins).forEach((coin, index) => {
         if (index < fullCoins) {
-            // Called coins: remain fully visible
             return;
         }
 
         if (index < fullCoins + extraCoins) {
-            // Extra scored coins: partially transparent
             coin.classList.add("extra");
-
         } else {
-            // Discarded coins: disappear completely
             coin.classList.add("discarded");
         }
     });
 }
+
 
 
 // =====================================
