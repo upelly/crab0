@@ -171,7 +171,7 @@ rollForm.addEventListener("submit", async (event) => {
 
         await displayCoins(result);
 
-        statusMessage.textContent = "Coins generated!";
+        statusMessage.textContent = "Crabs fetched!";
 
         // Wait before fading out the coins
         setTimeout(async () => {
