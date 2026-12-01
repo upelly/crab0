@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coin Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="container">
+        <header>
+            <h1>🪙 Coin Game</h1>
+            <p>Call your coins. Test your luck.</p>
+        </header>
+
+        <!-- Username entry -->
+        <section class="panel" id="loginPanel">
+            <h2>Welcome, player!</h2>
+            <p>Enter your username to get started.</p>
+
+            <form id="usernameForm">
+                <input
+                    type="text"
+                    id="usernameInput"
+                    placeholder="Your username"
+                    maxlength="20"
+                    required
+                >
+                <button type="submit">Start playing</button>
+            </form>
+            <p id="loginStatus"></p>
+        </section>
+
+        <!-- Player game area -->
+        <section class="panel hidden" id="gamePanel">
+            <h2>Welcome, <span id="playerName"></span>!</h2>
+
+            <div class="high-score">
+                Your personal high score:
+                <strong id="highScore">0</strong>
+            </div>
+
+            <form id="rollForm">
+                <label for="callInput">How many coins do you call?</label>
+
+                <input
+                    type="number"
+                    id="callInput"
+                    min="1"
+                    step="1"
+                    placeholder="Enter your call"
+                    required
+                >
+
+                <button type="submit" id="rollButton">
+                    🪙 Roll!
+                </button>
+            </form>
+
+            <p id="statusMessage"></p>
+
+            <!-- Coin animation -->
+            <div id="resultPanel" class="hidden">
+                <h2>Coins rolled: <span id="rolledCount"></span></h2>
+
+                <div id="coinContainer"></div>
+
+                <div id="scorePanel" class="hidden">
+                    <h2>Your score</h2>
+                    <div id="finalScore">0</div>
+                    <p id="roundMessage"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Leaderboard -->
+        <section class="panel">
+            <h2>🏆 Leaderboard</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Player</th>
+                        <th>High score</th>
+                    </tr>
+                </thead>
+                <tbody id="leaderboardBody">
+                    <tr>
+                        <td colspan="3">Loading leaderboard...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
