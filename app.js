@@ -73,7 +73,7 @@ async function loadLeaderboard(page = currentPage) {
         result.players.forEach((player, index) => {
             const row = document.createElement("tr");
 
-            const rank = (currentPage - 1) * 20 + index + 1;
+            const rank = (currentPage - 1) * 10 + index + 1;
 
             [rank, player.player_name, player.high_score]
                 .forEach(value => {
