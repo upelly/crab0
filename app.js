@@ -31,38 +31,51 @@ const leaderboardBody = document.getElementById("leaderboardBody");
 
 const loginStatus = document.getElementById("loginStatus");
 
+
+let currentPage = 1;
+let totalPages = 1;
+
+const prevPage = document.getElementById("prevPage");
+const nextPage = document.getElementById("nextPage");
+const pageInfo = document.getElementById("pageInfo");
+
 // =====================================
 // LEADERBOARD
 // =====================================
 
-async function loadLeaderboard() {
+
+async function loadLeaderboard(page = currentPage) {
     try {
         const response = await fetch(
-            `${API_BASE_URL}/api/leaderboard`
+            `${API_BASE_URL}/api/leaderboard?page=${page}`
         );
 
         if (!response.ok) {
             throw new Error("Could not load leaderboard");
         }
 
-        const players = await response.json();
+        const result = await response.json();
+
+        currentPage = result.currentPage;
+        totalPages = result.totalPages;
 
         leaderboardBody.replaceChildren();
 
-        if (players.length === 0) {
+        if (result.players.length === 0) {
             const row = document.createElement("tr");
             const cell = document.createElement("td");
             cell.colSpan = 3;
             cell.textContent = "No players yet!";
             row.appendChild(cell);
             leaderboardBody.appendChild(row);
-            return;
         }
 
-        players.forEach((player, index) => {
+        result.players.forEach((player, index) => {
             const row = document.createElement("tr");
 
-            [index + 1, player.player_name, player.high_score]
+            const rank = (currentPage - 1) * 20 + index + 1;
+
+            [rank, player.player_name, player.high_score]
                 .forEach(value => {
                     const cell = document.createElement("td");
                     cell.textContent = value;
@@ -72,12 +85,31 @@ async function loadLeaderboard() {
             leaderboardBody.appendChild(row);
         });
 
+        pageInfo.textContent =
+            `Page ${currentPage} of ${totalPages}`;
+
+        prevPage.disabled = currentPage <= 1;
+        nextPage.disabled = currentPage >= totalPages;
+
     } catch (error) {
         console.error(error);
         leaderboardBody.innerHTML =
             '<tr><td colspan="3">Could not load leaderboard.</td></tr>';
     }
 }
+
+
+prevPage.addEventListener("click", () => {
+    if (currentPage > 1) {
+        loadLeaderboard(currentPage - 1);
+    }
+});
+
+nextPage.addEventListener("click", () => {
+    if (currentPage < totalPages) {
+        loadLeaderboard(currentPage + 1);
+    }
+});
 
 
 // =====================================

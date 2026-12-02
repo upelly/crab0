@@ -177,3 +177,22 @@ td:last-child, th:last-child {
         font-size: 24px;
     }
 }
+
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.pagination button {
+    padding: 9px 16px;
+    font-size: 14px;
+}
+
+.pagination button:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
