@@ -125,6 +125,11 @@ usernameForm.addEventListener("submit", async (event) => {
         return;
     }
 
+    if (/^\d+$/.test(name)) {
+        loginStatus.textContent = "Username cannot consist only of numbers.";
+        return;
+    }
+
     statusMessage.textContent = "Loading player...";
 
     try {
